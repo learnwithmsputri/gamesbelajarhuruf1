@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>100+ Aktivitas Seru · Kereta &amp; Kendaraan Darat</title>
+<meta name="description" content="Buku aktivitas interaktif untuk anak 3+ tahun: menelusuri garis, mewarnai, huruf, angka, labirin, dan tempel stiker bertema kereta dan kendaraan darat.">
+<meta name="theme-color" content="#ff7a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e8;--ink:#2b2140;--muted:#7a6f8a;--or:#ff7a1a;--bl:#2f6fde;--ye:#ffd23f;--gr:#2bb673;--rd:#e8453c;--card:#fff;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column}
+
+/* ---------- BERANDA ---------- */
+#home>*{flex-shrink:0}
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--sab)}
+.hero{display:flex;gap:16px;align-items:center;padding:calc(50px + var(--sat)) 16px 14px;
+  background:radial-gradient(circle at 85% 10%,#ffe08a 0,transparent 45%),linear-gradient(160deg,#ffe9cc,#fff6e8 70%)}
+.hero .cover{width:118px;flex:none;border-radius:14px;box-shadow:0 6px 0 #00000014,0 10px 24px #ff7a1a33;transform:rotate(-3deg);background:#fff}
+.hero h1{margin:0;font-size:26px;line-height:1.05;font-weight:800;color:var(--or);text-shadow:0 2px 0 #fff}
+.hero h1 small{display:block;font-size:16px;color:var(--bl);font-weight:700;margin-top:4px}
+.prog{display:flex;align-items:center;gap:8px;margin:10px 0 10px;font-weight:700;font-size:15px}
+.prog .bar{flex:1;height:14px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 2px #ffd9b0}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ye),var(--or));border-radius:99px;transition:width .4s}
+.big{background:var(--gr);color:#fff;font-weight:800;font-size:20px;padding:8px 22px 6px;border-radius:99px;box-shadow:0 5px 0 #1c8a55;transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #1c8a55}
+.toprow{display:flex;justify-content:flex-end;gap:8px;position:absolute;right:12px;top:calc(10px + var(--sat))}
+.pill{background:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;box-shadow:0 2px 0 #0000001a}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 6px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border-radius:99px;padding:6px 14px 4px;font-weight:700;font-size:15px;box-shadow:0 2px 0 #0000001a;white-space:nowrap}
+.chip.on{background:var(--bl);color:#fff;box-shadow:0 3px 0 #1f4ea3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:8px 14px 20px}
+.card{position:relative;background:var(--card);border-radius:14px;padding:6px 6px 4px;box-shadow:0 4px 0 #0000000f,0 2px 10px #0000000d;text-align:center;transition:transform .1s}
+.card:active{transform:scale(.96)}
+.card img{width:100%;aspect-ratio:1100/1556;object-fit:cover;border-radius:8px;background:#f4efe8;display:block}
+.card .n{position:absolute;top:-6px;left:-4px;background:var(--or);color:#fff;font-weight:800;font-size:15px;min-width:30px;height:30px;line-height:31px;border-radius:99px;padding:0 6px;box-shadow:0 2px 0 #c95a0c}
+.card .t{display:block;font-size:12px;line-height:1.15;font-weight:700;margin-top:4px;min-height:28px;color:var(--muted)}
+.card .star{position:absolute;top:-8px;right:-6px;font-size:26px;filter:drop-shadow(0 2px 0 #0002);display:none}
+.card.done .star{display:block}
+.card.done{box-shadow:0 4px 0 #f2b600,0 0 0 3px var(--ye)}
+footer{padding:12px 18px 28px;font-size:13px;color:var(--muted);text-align:center;line-height:1.4}
+
+/* ---------- MAIN ---------- */
+#play{background:#efe7da}
+.bar{display:flex;align-items:center;gap:6px;padding:calc(6px + var(--sat)) 8px 6px;background:var(--or);color:#fff;z-index:5}
+.ic{width:44px;height:44px;flex:none;border-radius:12px;font-size:22px;display:grid;place-items:center;background:#ffffff2e}
+.ic:active{background:#ffffff55}
+.ic:disabled{opacity:.35}
+.ttl{flex:1;min-width:0;line-height:1.05;padding-left:2px}
+.ttl b{display:block;font-size:18px;font-weight:800}
+.ttl span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+#view{position:relative;flex:1;overflow:hidden;touch-action:none}
+#stage{position:absolute;left:0;top:0;width:1100px;height:1556px;transform-origin:0 0;background:#fff;box-shadow:0 6px 30px #0000002a;border-radius:6px}
+#pg,#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#cv{mix-blend-mode:multiply}
+#stk{position:absolute;inset:0;pointer-events:none}
+.sticker{position:absolute;pointer-events:auto;touch-action:none;box-shadow:0 6px 14px #0003;border-radius:4px;cursor:grab}
+.sticker.drag{box-shadow:0 14px 30px #0005;z-index:9;transform:scale(1.04)}
+#bFit{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:99px;background:#fff;font-size:22px;box-shadow:0 3px 0 #0002}
+#zoomHint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#2b2140d9;color:#fff;border-radius:99px;padding:4px 14px 2px;font-size:14px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+#tray{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff3c9;overflow-x:auto;border-top:3px dashed #f2b600;min-height:86px}
+#tray .lbl{flex:none;font-weight:800;font-size:14px;line-height:1.1;color:#8a5a00;width:74px}
+#tray img{flex:none;height:68px;width:auto;border-radius:4px;box-shadow:0 3px 0 #0002;touch-action:none;background:#fff;cursor:grab}
+#tray .empty{color:#8a5a00;font-weight:700}
+.tools{background:#fff;padding:6px 8px calc(6px + var(--sab));box-shadow:0 -4px 16px #0000001a;z-index:5}
+.row{display:flex;gap:5px;align-items:center}
+.row+.row{margin-top:6px}
+.tool{flex:1;min-width:0;height:50px;border-radius:14px;background:#f3eee6;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tool small{font-size:10.5px;white-space:nowrap;font-weight:700;margin-top:2px;color:var(--muted)}
+.tool.on{background:var(--ye);box-shadow:inset 0 -3px 0 #e0a800}
+.tool.on small{color:var(--ink)}
+.tool.ok{background:var(--gr);color:#fff}.tool.ok small{color:#fff}
+.sep{width:2px;align-self:stretch;background:#eee3d3;border-radius:2px;flex:none}
+.colors{overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.colors::-webkit-scrollbar{display:none}
+.sw{flex:none;width:40px;height:40px;border-radius:99px;box-shadow:inset 0 -4px 0 #0003,0 0 0 3px #fff,0 0 0 4px #ddd;transition:transform .1s}
+.sw.on{transform:scale(1.18);box-shadow:inset 0 -4px 0 #0003,0 0 0 3px #fff,0 0 0 6px var(--ink)}
+
+/* landscape tablet: tools beside page */
+@media (orientation:landscape) and (min-width:820px){
+  #play{display:grid;grid-template-columns:1fr 250px;grid-template-rows:auto 1fr auto}
+  #play .bar{grid-column:1/3}
+  #view{grid-column:1;grid-row:2/4}
+  #tray{grid-column:2;grid-row:2;flex-wrap:wrap;align-content:flex-start;border-top:0;border-left:3px dashed #f2b600}
+  #tray .lbl{width:100%}
+  .tools{grid-column:2;grid-row:3;box-shadow:none}
+  .tools .row{flex-wrap:wrap}
+  .tools .tool{flex:1 1 30%}
+  .tools .sep{display:none}
+  .colors{flex-wrap:wrap;justify-content:center}
+  #play:not(.has-tray) .tools{grid-row:2/4;align-self:start}
+}
+
+/* modal + confetti */
+.modal{position:fixed;inset:0;background:#2b214088;display:grid;place-items:center;z-index:50;padding:20px}
+.modal .box{background:#fff;border-radius:24px;padding:22px 22px 18px;text-align:center;max-width:340px;width:100%;box-shadow:0 8px 0 #0002;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.modal .em{font-size:64px;line-height:1}
+.modal h2{margin:6px 0 2px;font-size:28px;color:var(--or)}
+.modal p{margin:0 0 14px;color:var(--muted);font-weight:600}
+.modal .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn2{background:#f3eee6;font-weight:800;font-size:18px;padding:8px 18px 6px;border-radius:99px;box-shadow:0 4px 0 #0002}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.cf{position:fixed;top:-30px;z-index:60;pointer-events:none;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#toast{position:fixed;left:50%;bottom:calc(140px + var(--sab));transform:translateX(-50%);background:#2b2140;color:#fff;padding:8px 18px 6px;border-radius:99px;font-weight:700;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ================= BERANDA ================= -->
+<div id="home" class="screen">
+  <div class="toprow"><button class="pill" id="bSound" aria-label="Suara">🔊 Suara</button></div>
+  <header class="hero">
+    <img class="cover" src="img/thumb/sampul.webp" alt="Sampul buku 100+ Aktivitas Seru">
+    <div>
+      <h1>100+ Aktivitas Seru<small>Tema Kereta &amp; Kendaraan Darat</small></h1>
+      <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0/110 ⭐</span></div>
+      <button class="big" id="bGo">▶ Ayo Main!</button>
+    </div>
+  </header>
+  <nav class="chips" id="chips"></nav>
+  <main class="grid" id="grid"></main>
+  <footer>
+    Untuk anak 3+ tahun · Sentuh gambar untuk mulai, lalu coret, warnai, dan tempel stiker dengan jari.<br>
+    Pakai dua jari untuk memperbesar halaman.<br><br>
+    © 2026 Putri Nur Aulia, M.Ed · <i>100+ Aktivitas Seru Tema Kereta dan Kendaraan Darat</i><br>
+    Untuk belajar pribadi &amp; edukasi non-komersial. Dilarang diperjualbelikan.
+    <br><button class="pill" id="bReset" style="margin-top:12px">↺ Mulai dari awal</button>
+  </footer>
+</div>
+
+<!-- ================= LEMBAR KERJA ================= -->
+<div id="play" class="screen hidden">
+  <header class="bar">
+    <button class="ic" id="bHome" aria-label="Kembali ke daftar">🏠</button>
+    <div class="ttl"><b id="pNum">Aktivitas 1</b><span id="pJudul"></span></div>
+    <button class="ic" id="bSpeak" aria-label="Dengarkan perintah">🔊</button>
+    <button class="ic" id="bPrev" aria-label="Aktivitas sebelumnya">◀</button>
+    <button class="ic" id="bNext" aria-label="Aktivitas berikutnya">▶</button>
+  </header>
+  <div id="view">
+    <div id="stage">
+      <img id="pg" alt="" draggable="false">
+      <canvas id="cv" width="1100" height="1556"></canvas>
+      <div id="stk"></div>
+    </div>
+    <div id="zoomHint">✌️ Pakai 2 jari untuk zoom</div>
+    <button id="bFit" aria-label="Tampilkan satu halaman penuh">🔍</button>
+  </div>
+  <div id="tray" class="hidden"></div>
+  <div class="tools">
+    <div class="row">
+      <button class="tool on" data-tool="pen">✏️<small>Pensil</small></button>
+      <button class="tool" data-tool="marker">🖍️<small>Krayon</small></button>
+      <button class="tool" data-tool="fill">🪣<small>Cat</small></button>
+      <button class="tool" data-tool="eraser">🧽<small>Hapus</small></button>
+      <span class="sep"></span>
+      <button class="tool" id="bUndo">↩️<small>Batal</small></button>
+      <button class="tool" id="bClear">🗑️<small>Bersih</small></button>
+      <button class="tool" id="bSave">📷<small>Simpan</small></button>
+      <button class="tool ok" id="bDone">⭐<small>Selesai</small></button>
+    </div>
+    <div class="row colors" id="colors"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const A=[["MENELUSURI GARIS", "Telusuri garis putus-putus supaya tiap kendaraan bisa bertemu dengan teman yang warnanya sama"], ["MENELUSURI GARIS", "Telusuri garis putus-putus supaya tiap kendaraan bisa bertemu dengan temannya"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk lingkaran asap kereta"], ["MEWARNAI GAMBAR", "Ayo warnai gambar truk berikut supaya jadi lebih keren"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf A yang kamu temukan"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk lingkaran asap knalpot mobil"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “A” dengan warna biru dan huruf kecil “a” dengan warna merah"], ["MEWARNAI GAMBAR", "Ayo warnai gambar truk dan para petugas damkar berikut supaya jadi lebih keren"], ["MENELUSURI GARIS", "Telusuri garis putus-putus supaya tiap orang bisa menuju kendaraannya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf i yang kamu temukan"], ["MENELUSURI GARIS", "Telusuri garis putus-putus supaya tiap gerbong huruf tetap terhubung"], ["MEWARNAI GAMBAR", "Ayo warnai kereta berikut ini supaya jadi lebih keren"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “I” dengan warna hijau dan huruf kecil “i” dengan warna kuning"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk segitiga, kemudian warnai"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf U yang kamu temukan"], ["MENELUSURI GARIS LABIRIN", "Ayo telusuri labirin berikut supaya anak-anak yang bersepeda bisa sampai ke rumahnya"], ["MENGURUTKAN POLA", "Perhatikan urutan gambarnya, lalu gunting dan tempel gambar berikutnya"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “U” dengan warna merah dan huruf kecil “u” dengan warna ungu"], ["MENGENAL ANGKA", "Telusuri garis putus-putus untuk membentuk angka"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf E yang kamu temukan"], ["MENELUSURI GARIS LABIRIN", "Ayo telusuri labirin berikut supaya setiap mobil bertemu dengan temannya"], ["MENGENAL ANGKA", "Hitung jumlah kendaraan, lalu warnailah angka yang sesuai"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “E” dengan warna jingga dan huruf kecil “e” dengan warna merah muda"], ["MENGENAL ANGKA", "Hitung jumlah kendaraan, lalu lingkarilah angka yangsesuai"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf O yang kamu temukan"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk bentuk gerbong kereta, lalu warnailah"], ["MENGENAL ANGKA", "Hitung jumlah kendaraan, lalu tariklah garis ke angka yang sesuai"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “O” dengan warna hijau dan huruf kecil “o” dengan warna biru"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf vokal a, i, u, e, dan o"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf B yang kamu temukan"], ["MENGURUTKAN POLA", "Perhatikan urutan hurufnya, lalu gunting dan tempel huruf berikutnya"], ["PASANGKAN", "Pasangkan setiap gambar berikut dengan bayangan yang sesuai"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf C yang kamu temukan"], ["MEWARNAI GAMBAR", "Ayo warnai gambar mobil dan polisi berikut supaya jadi lebih keren"], ["MENCARI PERBEDAAN", "Ayo temukan dan lingkari 3 perbedaan dari kedua gambar berikut ini"], ["MENELUSURI GARIS LABIRIN", "Ayo bantu anak yang kebingungan menelusuri labirin supaya bisa sampai ke jalan raya"], ["MENELUSURI GARIS", "Telusuri garis putus-putus supaya tiap anak bisa menuju mainan kendaraan favoritnya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf D yang kamu temukan"], ["MENGENAL HURUF", "Warnai bintang bertuliskan “b” dengan warna biru dan huruf “d” dengan warna hijau"], ["MENGURUTKAN POLA", "Perhatikan urutan huruf dan angkanya, lalu gunting dan tempel pola berikutnya"], ["MENELUSURI GARIS", "Tebalkan garis putus-putus berikut agar mobil bisa mencapai garis finish"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf F yang kamu temukan"], ["MENELUSURI GARIS", "Tebalkan garis putus-putus sesuai warnanya agar semua pembalap bisa mencapai garis finish"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “F” dengan warna hijau dan huruf kecil “f” dengan warna biru"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk stasiun kereta, lalu warnailah agar lebih keren"], ["MENGENAL ANGKA", "Tebalkan garis putus-putus pada roda berikut untuk membuat angkanya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf G yang kamu temukan"], ["MELENGKAPI GAMBAR", "Gunting dan tempel bagian yang hilang dari gambar kereta ini supaya gambarnya lengkap"], ["MENGHITUNG", "Lingkari semua gambar sepeda di bawah ini, lalu hitung dan tebalkan angkanya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf konsonan b, c, d, f dan g"], ["MEWARNAI GAMBAR", "Ayo warnai gambar mobil balap berikut ini supaya jadi lebih keren"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf H yang kamu temukan"], ["MENCARI PERBEDAAN", "Ayo temukan dan lingkari 4 perbedaan dari kedua gambar berikut ini"], ["MENELUSURI GARIS LABIRIN", "Ayo telusuri labirin berikut supaya kereta bisa sampai ke stasiun dengan selamat"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf J yang kamu temukan"], ["MENGENAL ANGKA", "Hitung jumlah roda, lalu warnailah angka yang sesuai"], ["MENGENAL HURUF", "Ayo warnai semua huruf kapital “J” dengan warna jingga dan huruf kecil “j” dengan warna abu-abu"], ["MENELUSURI GARIS", "Tebalkan garis putus-putus berikut lalu warnailah mobil yang telah kamu buat"], ["MELENGKAPI GAMBAR", "Gunting dan tempel bagian yang hilang dari gambar kereta ini supaya gambarnya lengkap"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf K yang kamu temukan"], ["MENELUSURI GARIS LABIRIN", "Ayo bantu anak yang kebingungan menelusuri labirin supaya bisa sampai ke jalan raya"], ["MENELUSURI GARIS", "Tebalkan garis putus-putus berikut lalu warnailah mobil yang telah kamu buat"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf L yang kamu temukan"], ["MENGURUTKAN POLA", "Perhatikan urutan gambarnya, lalu gunting dan tempel gambar berikutnya"], ["MEWARNAI GAMBAR", "Ayo warnai gambar kereta dan para penumpangnya berikut supaya jadi lebih keren"], ["PASANGKAN", "Pasangkan setiap gambar berikut dengan bayangan yang sesuai"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf M yang kamu temukan"], ["MENGENAL ANGKA", "Tebalkan angka di dalam kotak, lalu warnai gambar kendaraan sesuai angka tersebut"], ["MENGURUTKAN POLA", "Perhatikan urutan bentuknya, lalu buat dan warnai gambar bentuk berikutnya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf konsonan h, j, k, l, dan m"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf N yang kamu temukan"], ["MENELUSURI GARIS", "Telusuri garis putus-putus untuk membentuk bintang di langit malam, lalu warnailah"], ["MELENGKAPI GAMBAR", "Gunting dan tempel bagian yang hilang dari gambar kereta ini supaya gambarnya lengkap"], ["MENGHITUNG", "Warnai semua mobil dengan warna biru, lalu hitung dan tebalkan angkanya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf P yang kamu temukan"], ["MENGENAL ANGKA", "Hitung jumlah roda kendaraan, lalu lingkari angka yang sesuai"], ["MENGHITUNG", "Tebalkan angka di dalam kotak, lalu warnai gambar kendaraan sesuai angka tersebut"], ["MENELUSURI GARIS LABIRIN", "Ayo telusuri labirin berikut supaya mobil ambulans bisa sampai ke rumah sakit dengan selamat"], ["MENGENAL HURUF", "Perhatikan urutan huruf berikut ini, lalu gunting dan tempel huruf berikutnya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf Q yang kamu temukan"], ["MENGENAL HURUF", "Warnai bintang bertuliskan “p” dengan warna kuning dan “q” dengan warna merah"], ["MENGHITUNG", "Hitung jumlah kereta pada gambar di bawah ini dan tebalkan angkanya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf R yang kamu temukan"], ["MENCARI PERBEDAAN", "Ayo temukan dan lingkari 4 perbedaan dari kedua gambar berikut ini"], ["MENGENAL ANGKA", "Hitung jumlah kendaraan, lalu warnailah angka yang sesuai"], ["MENELUSURI GARIS LABIRIN", "Ayo bantu polisi menelusuri labirin berikut supaya bisa menangkap penjahat"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf S yang kamu temukan"], ["PASANGKAN", "Pasangkan setiap gambar berikut dengan bayangan yang sesuai"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf konsonan n, p, q, r dan s"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf T yang kamu temukan"], ["MEWARNAI GAMBAR", "Ayo warnai gambar truk es krim berikut supaya jadi lebih keren"], ["MENGHITUNG", "Tebalkan angka di dalam kotak, lalu warnai gambar kendaraan sesuai angka tersebut"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf V yang kamu temukan"], ["MELENGKAPI GAMBAR", "Gunting dan tempel bagian yang hilang dari gambar bus ini supaya gambarnya lengkap"], ["MENGENAL ANGKA", "Telusuri garis putus-putus untuk membentuk angka 1, 2, 3, 4, dan 5"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf W yang kamu temukan"], ["MENGENAL HURUF", "Warnai bintang bertuliskan “v” dengan warna kuning dan “w” dengan warna biru"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf konsonan t, u, v, dan w"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf X yang kamu temukan"], ["MELENGKAPI GAMBAR", "Lengkapi gambar berikut ini dengan menebalkan bagian yang pudar, lalu warnai"], ["MENELUSURI GARIS LABIRIN", "Ayo telusuri labirin berikut supaya anak bersepeda hijau bisa berkumpul dengan teman-temannya"], ["MENGENAL ANGKA", "Telusuri garis putus-putus untuk membentuk angka 6, 7, 8, dan 9"], ["MENGHITUNG", "Hitung jumlah bus pada gambar di bawah ini dan tebalkan angkanya"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf Y yang kamu temukan"], ["MENCARI PERBEDAAN", "Ayo temukan dan lingkari 4 perbedaan dari kedua gambar berikut ini"], ["MELENGKAPI GAMBAR", "Gunting dan tempel bagian yang hilang dari gambar truk es krim ini supaya gambarnya lengkap"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf, lalu lingkari setiap huruf Z yang kamu temukan"], ["MENGENAL HURUF", "Telusuri garis putus-putus untuk membentuk huruf konsonan x, y dan z"], ["MELENGKAPI GAMBAR", "Lengkapi gambar berikut ini dengan menebalkan bagian yang pudar, lalu warnai"], ["MENGENAL HURUF", "Ayo tulis semua huruf yang belum ditebalkan, lalu nyanyikanlah lagu ABC"]];
+const STK={"17": [["a17_1.webp", 175, 143], ["a17_2.webp", 175, 144], ["a17_3.webp", 175, 144], ["a17_4.webp", 175, 143]], "31": [["a31_1.webp", 175, 143], ["a31_2.webp", 175, 144], ["a31_3.webp", 175, 144], ["a31_4.webp", 175, 143], ["a31_5.webp", 175, 143]], "40": [["a40_1.webp", 176, 208], ["a40_2.webp", 176, 207], ["a40_3.webp", 176, 208]], "48": [["a48_1.webp", 228, 230], ["a48_2.webp", 229, 228], ["a48_3.webp", 229, 231], ["a48_4.webp", 232, 229]], "59": [["a59_1.webp", 232, 229], ["a59_2.webp", 229, 227], ["a59_3.webp", 228, 230], ["a59_4.webp", 230, 231]], "64": [["a64_1.webp", 198, 188], ["a64_2.webp", 198, 188], ["a64_3.webp", 198, 188], ["a64_4.webp", 198, 188]], "73": [["a73_1.webp", 228, 229], ["a73_2.webp", 228, 231], ["a73_3.webp", 232, 229], ["a73_4.webp", 229, 231]], "79": [["a79_1.webp", 176, 144], ["a79_2.webp", 175, 143], ["a79_3.webp", 175, 144]], "94": [["a94_1.webp", 229, 230], ["a94_2.webp", 230, 228], ["a94_3.webp", 232, 229], ["a94_4.webp", 228, 230]], "106": [["a106_1.webp", 229, 230], ["a106_2.webp", 232, 229], ["a106_3.webp", 229, 231], ["a106_4.webp", 228, 229]]};
+
+
+/* ---------- util ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PW=1100, PH=1556;
+const pad=n=>String(n).padStart(3,'0');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t,ms=1800){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),ms)}
+
+/* IndexedDB untuk menyimpan coretan */
+const DB={db:null,
+  open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('aktivitas-kendaraan',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('gambar');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async get(k){try{const db=await this.open();return await new Promise(r=>{const q=db.transaction('gambar').objectStore('gambar').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}},
+  async put(k,v){try{const db=await this.open();db.transaction('gambar','readwrite').objectStore('gambar').put(v,k)}catch(e){}},
+  async del(k){try{const db=await this.open();db.transaction('gambar','readwrite').objectStore('gambar').delete(k)}catch(e){}},
+  async clear(){try{const db=await this.open();db.transaction('gambar','readwrite').objectStore('gambar').clear()}catch(e){}}
+};
+
+/* ---------- suara ---------- */
+let soundOn=LS.get('kd_sound',true);
+let voiceID=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voiceID=vs.find(v=>/^(id|in)[-_]/i.test(v.lang))||vs.find(v=>/indones/i.test(v.name))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!soundOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';if(voiceID)u.voice=voiceID;u.rate=.92;u.pitch=1.1;speechSynthesis.speak(u)}
+let actx=null;
+function ding(){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+  [523,659,784,1047].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.1);g.gain.linearRampToValueAtTime(.18,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.35);o.connect(g).connect(actx.destination);o.start(t+i*.1);o.stop(t+i*.1+.4)})}catch(e){}}
+function updSoundBtn(){$('#bSound').textContent=soundOn?'🔊 Suara':'🔇 Senyap'}
+$('#bSound').onclick=()=>{soundOn=!soundOn;LS.set('kd_sound',soundOn);updSoundBtn();if(soundOn)say('Suara nyala')};
+updSoundBtn();
+
+/* ---------- kategori ---------- */
+const CATS=[['semua','🌈 Semua'],['garis','✏️ Garis'],['labirin','🌀 Labirin'],['warna','🎨 Mewarnai'],['huruf','🔤 Huruf'],['angka','🔢 Angka'],['tempel','🧩 Pola & Tempel'],['cari','🔍 Cari & Pasangkan']];
+function catOf(j){if(/LABIRIN/.test(j))return'labirin';if(/MENELUSURI/.test(j))return'garis';if(/MEWARNAI/.test(j))return'warna';if(/HURUF/.test(j))return'huruf';
+  if(/ANGKA|MENGHITUNG/.test(j))return'angka';if(/POLA|MELENGKAPI/.test(j))return'tempel';return'cari'}
+const titleCase=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+
+/* ---------- beranda ---------- */
+let done=new Set(LS.get('kd_done',[]));
+let curCat='semua';
+function buildHome(){
+  $('#chips').innerHTML=CATS.map(([k,l])=>`<button class="chip${k===curCat?' on':''}" data-c="${k}">${l}</button>`).join('');
+  $$('.chip').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;buildHome()});
+  $('#grid').innerHTML=A.map(([j],i)=>{const n=i+1,c=catOf(j);if(curCat!=='semua'&&c!==curCat)return'';
+    return `<button class="card${done.has(n)?' done':''}" data-n="${n}" aria-label="Aktivitas ${n}, ${titleCase(j)}"><span class="n">${n}</span><span class="star">⭐</span>
+      <img loading="lazy" src="img/thumb/a${pad(n)}.webp" alt=""><span class="t">${titleCase(j)}</span></button>`}).join('');
+  $$('.card').forEach(b=>b.onclick=()=>go(+b.dataset.n));
+  const k=done.size;$('#progTxt').textContent=`${k}/${A.length} ⭐`;$('#progBar').style.width=(k/A.length*100)+'%';
+  $('#bGo').textContent=k? '▶ Lanjut Main!':'▶ Ayo Main!';
+}
+$('#bGo').onclick=()=>{let n=LS.get('kd_last',1);if(done.has(n)){n=1;while(n<=A.length&&done.has(n))n++;if(n>A.length)n=1}go(n)};
+$('#bReset').onclick=async()=>{if(!confirm('Hapus semua bintang, coretan, dan stiker? (Untuk orang tua)'))return;
+  done=new Set();LS.set('kd_done',[]);LS.set('kd_last',1);for(const k of Object.keys(STK))localStorage.removeItem('kd_stk_'+k);await DB.clear();buildHome();toast('Sudah bersih, ayo mulai lagi!')};
+function go(n){location.hash='#/aktivitas/'+n}
+
+/* ---------- router ---------- */
+function route(){$$('.modal').forEach(m=>m.remove());const m=location.hash.match(/aktivitas\/(\d+)/);
+  if(m){const n=Math.min(A.length,Math.max(1,+m[1]));$('#home').classList.add('hidden');$('#play').classList.remove('hidden');openAct(n)}
+  else{saveNow();$('#play').classList.add('hidden');$('#home').classList.remove('hidden');buildHome();if('speechSynthesis' in window)speechSynthesis.cancel()}}
+addEventListener('hashchange',route);
+
+/* ================= LEMBAR KERJA ================= */
+const view=$('#view'),stage=$('#stage'),pg=$('#pg'),cv=$('#cv'),ctx=cv.getContext('2d');
+const COLORS=[['merah','#e8453c'],['jingga','#ff8a1f'],['kuning','#ffd23f'],['hijau muda','#8bd346'],['hijau','#2bb673'],['biru muda','#5ec8f2'],['biru','#2f6fde'],['ungu','#8b5cf6'],['merah muda','#ff7eb6'],['cokelat','#9a5b2e'],['abu-abu','#9aa0a6'],['hitam','#2b2140']];
+let color=COLORS[6][1],tool='pen',cur=0,ops=[],pageData=null,pageReady=false;
+const SIZES={pen:9,marker:26,eraser:38};
+
+$('#colors').innerHTML=COLORS.map(([nm,c],i)=>`<button class="sw${i===6?' on':''}" style="background:${c}" data-c="${c}" data-nm="${nm}" aria-label="Warna ${nm}"></button>`).join('');
+$$('.sw').forEach(b=>b.onclick=()=>{$$('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');color=b.dataset.c;say(b.dataset.nm);if(tool==='eraser')setTool('pen')});
+function setTool(t){tool=t;$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t))}
+$$('[data-tool]').forEach(b=>b.onclick=()=>{setTool(b.dataset.tool);if(b.dataset.tool==='fill')toast('🪣 Sentuh bagian gambar untuk mengecat')});
+
+/* ----- buka aktivitas ----- */
+async function openAct(n){
+  if(cur&&cur!==n)saveNow();
+  cur=n;LS.set('kd_last',n);
+  const [j,p]=A[n-1];
+  $('#pNum').textContent=`Aktivitas ${n}`+(done.has(n)?' ⭐':'');$('#pJudul').textContent=titleCase(j);
+  $('#bPrev').disabled=n<=1;$('#bNext').disabled=n>=A.length;
+  ops=[];pageData=null;pageReady=false;ctx.clearRect(0,0,PW,PH);
+  pg.src=`img/hal/a${pad(n)}.webp`;
+  fitStage();
+  const blob=await DB.get(n);
+  if(blob&&cur===n){try{const bmp=await createImageBitmap(blob);if(cur===n){ops=[{t:'base',img:bmp}];redraw()}}catch(e){}}
+  setupStickers(n);
+  say(`Aktivitas ${n}. ${titleCase(j)}. ${p}`+(STK[n]?'. Geser stiker ke kotak yang kosong.':''));
+  // preload halaman berikutnya
+  if(n<A.length){const im=new Image();im.src=`img/hal/a${pad(n+1)}.webp`}
+}
+pg.onload=()=>{pageReady=true};
+$('#bHome').onclick=()=>{location.hash='#/'};
+$('#bPrev').onclick=()=>cur>1&&go(cur-1);
+$('#bNext').onclick=()=>cur<A.length&&go(cur+1);
+$('#bSpeak').onclick=()=>{const [j,p]=A[cur-1];const was=soundOn;soundOn=true;say(`${titleCase(j)}. ${p}`);soundOn=was};
+
+/* ----- zoom & geser ----- */
+let S=1,TX=0,TY=0,FIT=1;
+function applyT(){stage.style.transform=`translate(${TX}px,${TY}px) scale(${S})`}
+function fitStage(){const r=view.getBoundingClientRect();FIT=Math.min((r.width-16)/PW,(r.height-16)/PH);S=FIT;TX=(r.width-PW*S)/2;TY=(r.height-PH*S)/2;applyT()}
+function clampT(){const r=view.getBoundingClientRect();const w=PW*S,h=PH*S;
+  TX=w<r.width?(r.width-w)/2:Math.min(40,Math.max(r.width-w-40,TX));
+  TY=h<r.height?(r.height-h)/2:Math.min(40,Math.max(r.height-h-40,TY))}
+addEventListener('resize',()=>{if(cur)fitStage()});
+$('#bFit').onclick=()=>{if(S>FIT*1.05)fitStage();else{const r=view.getBoundingClientRect();const ns=Math.min(FIT*2.2,r.width/PW*1.6);const cx=r.width/2,cy=r.height/3;const px=(cx-TX)/S,py=(cy-TY)/S;S=ns;TX=cx-px*S;TY=cy-py*S;clampT();applyT()}};
+function toPage(e){const r=view.getBoundingClientRect();return[(e.clientX-r.left-TX)/S,(e.clientY-r.top-TY)/S]}
+view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingClientRect();const cx=e.clientX-r.left,cy=e.clientY-r.top;const px=(cx-TX)/S,py=(cy-TY)/S;
+  S=Math.min(FIT*6,Math.max(FIT,S*Math.exp(-e.deltaY*.0015)));TX=cx-px*S;TY=cy-py*S;clampT();applyT()},{passive:false});
+
+/* ----- menggambar ----- */
+const ptrs=new Map();let stroke=null,pinch=null,hintShown=false;
+function drawStroke(c,o){c.save();c.globalCompositeOperation=o.er?'destination-out':'source-over';c.strokeStyle=o.c;c.fillStyle=o.c;c.lineWidth=o.w;c.lineCap='round';c.lineJoin='round';
+  const p=o.p;if(p.length===2){c.beginPath();c.arc(p[0],p[1],o.w/2,0,7);c.fill()}else{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}c.restore()}
+function drawOp(c,o){if(o.t==='base')c.drawImage(o.img,0,0,PW,PH);else if(o.t==='s')drawStroke(c,o);else if(o.t==='f'){c.save();c.globalCompositeOperation='source-over';c.drawImage(o.cv,o.x,o.y);c.restore()}else if(o.t==='clear')c.clearRect(0,0,PW,PH)}
+function redraw(){ctx.clearRect(0,0,PW,PH);for(const o of ops)drawOp(ctx,o)}
+function compact(){if(ops.length<=45)return;const base=document.createElement('canvas');base.width=PW;base.height=PH;const b=base.getContext('2d');for(const o of ops.slice(0,25))drawOp(b,o);ops=[{t:'base',img:base},...ops.slice(25)]}
+function pushOp(o){ops.push(o);compact();dirty()}
+
+view.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#bFit')||e.target.closest('.sticker'))return;
+  view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){ // mulai cubit-zoom: batalkan coretan yang baru dimulai
+    if(stroke){ops.pop();redraw();stroke=null}
+    const [a,b]=[...ptrs.values()];const r=view.getBoundingClientRect();
+    const cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
+    pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:S,px:(cx-TX)/S,py:(cy-TY)/S};return}
+  if(ptrs.size>2)return;
+  const [x,y]=toPage(e);
+  if(tool==='fill'){if(x>=0&&y>=0&&x<PW&&y<PH)doFill(Math.floor(x),Math.floor(y));return}
+  stroke={t:'s',c:color,w:SIZES[tool],er:tool==='eraser',p:[x,y]};ops.push(stroke);drawStroke(ctx,stroke);
+});
+view.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const r=view.getBoundingClientRect();const cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
+    S=Math.min(FIT*6,Math.max(FIT*.9,pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));TX=cx-pinch.px*S;TY=cy-pinch.py*S;applyT();return}
+  if(!stroke)return;
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs){const [x,y]=toPage(ev);const p=stroke.p,lx=p[p.length-2],ly=p[p.length-1];if(Math.abs(x-lx)+Math.abs(y-ly)<1.5)continue;
+    ctx.save();ctx.globalCompositeOperation=stroke.er?'destination-out':'source-over';ctx.strokeStyle=stroke.c;ctx.lineWidth=stroke.w;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();ctx.restore();p.push(x,y)}
+});
+function endPtr(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(pinch){if(ptrs.size<2){pinch=null;if(S<FIT)fitStage();else{clampT();applyT()}}return}
+  if(stroke&&ptrs.size===0){compact();dirty();stroke=null;
+    if(!hintShown&&S<=FIT*1.01&&innerWidth<700){hintShown=true;const h=$('#zoomHint');h.style.opacity=1;setTimeout(()=>h.style.opacity=0,2600)}}}
+view.addEventListener('pointerup',endPtr);view.addEventListener('pointercancel',endPtr);
+$('#zoomHint').style.opacity=0;
+
+/* ----- cat ember (flood fill berdasarkan garis gambar asli) ----- */
+function getPageData(){if(pageData)return pageData;if(!pageReady||!pg.naturalWidth)return null;
+  const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(pg,0,0,PW,PH);
+  try{pageData=x.getImageData(0,0,PW,PH).data}catch(err){toast('Cat ember perlu dibuka lewat situs web (bukan file lokal)',3000);return null}return pageData}
+function doFill(sx,sy){
+  const d=getPageData();if(!d)return;
+  const W=PW,H=PH,i0=(sy*W+sx)*4,sr=d[i0],sg=d[i0+1],sb=d[i0+2],tol=60;
+  const mask=new Uint8Array(W*H);
+  const ok=q=>{const j=q*4;return Math.abs(d[j]-sr)+Math.abs(d[j+1]-sg)+Math.abs(d[j+2]-sb)<=tol};
+  let x0=sx,x1=sx,y0=sy,y1=sy;const st=[sy*W+sx];
+  while(st.length){const q=st.pop();if(mask[q])continue;const y=(q/W)|0;let l=q-y*W,r=l;
+    while(l>0&&!mask[y*W+l-1]&&ok(y*W+l-1))l--;while(r<W-1&&!mask[y*W+r+1]&&ok(y*W+r+1))r++;
+    if(l<x0)x0=l;if(r>x1)x1=r;if(y<y0)y0=y;if(y>y1)y1=y;
+    let up=false,dn=false;
+    for(let x=l;x<=r;x++){const p=y*W+x;mask[p]=1;
+      if(y>0){const u=p-W,k=!mask[u]&&ok(u);if(k&&!up)st.push(u);up=k}
+      if(y<H-1){const v=p+W,k=!mask[v]&&ok(v);if(k&&!dn)st.push(v);dn=k}}}
+  // perlebar 2px agar menutup tepi garis yang halus
+  const R=2;x0=Math.max(0,x0-R);y0=Math.max(0,y0-R);x1=Math.min(W-1,x1+R);y1=Math.min(H-1,y1+R);
+  const bw=x1-x0+1,bh=y1-y0+1,tmp=new Uint8Array(bw*bh),out=new Uint8Array(bw*bh);
+  for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){let v=0;for(let k=-R;k<=R&&!v;k++){const xx=x0+x+k;if(xx>=0&&xx<W&&mask[(y0+y)*W+xx])v=1}tmp[y*bw+x]=v}
+  for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){let v=0;for(let k=-R;k<=R&&!v;k++){const yy=y+k;if(yy>=0&&yy<bh&&tmp[yy*bw+x])v=1}out[y*bw+x]=v}
+  const fc=document.createElement('canvas');fc.width=bw;fc.height=bh;const fx=fc.getContext('2d');const img=fx.createImageData(bw,bh);
+  const cr=parseInt(color.slice(1,3),16),cg=parseInt(color.slice(3,5),16),cb=parseInt(color.slice(5,7),16);
+  for(let i=0;i<bw*bh;i++)if(out[i]){const j=i*4;img.data[j]=cr;img.data[j+1]=cg;img.data[j+2]=cb;img.data[j+3]=255}
+  fx.putImageData(img,0,0);const o={t:'f',cv:fc,x:x0,y:y0};drawOp(ctx,o);pushOp(o)}
+
+/* ----- tombol aksi ----- */
+$('#bUndo').onclick=()=>{if(!ops.length||(ops.length===1&&ops[0].t==='base'&&!ops[0].undoable)){toast('Belum ada coretan');return}ops.pop();redraw();dirty()};
+$('#bClear').onclick=()=>{if(!ops.length)return;pushOp({t:'clear'});redraw();toast('Bersih! Tekan ↩️ kalau mau kembali')};
+$('#bSave').onclick=async()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.drawImage(pg,0,0,PW,PH);
+  x.globalCompositeOperation='multiply';x.drawImage(cv,0,0);x.globalCompositeOperation='source-over';
+  for(const el of $$('#stk .sticker'))x.drawImage(el,parseFloat(el.style.left),parseFloat(el.style.top),el.width,el.height);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`aktivitas-${cur}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('📷 Gambar disimpan')},'image/png')};
+$('#bDone').onclick=()=>{saveNow();done.add(cur);LS.set('kd_done',[...done]);$('#pNum').textContent=`Aktivitas ${cur} ⭐`;ding();confetti();
+  const praise=['Hebat!','Keren sekali!','Pintar!','Luar biasa!','Mantap!'][Math.floor(Math.random()*5)];say(praise+' Kamu dapat bintang!');
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box"><div class="em">🏆</div><h2>${praise}</h2><p>Kamu sudah punya ${done.size} bintang ⭐</p><div class="btns">
+    <button class="btn2" data-a="stay">✏️ Lagi</button>${cur<A.length?'<button class="big" data-a="next">Lanjut ▶</button>':'<button class="big" data-a="home">🏠 Selesai</button>'}</div></div>`;
+  m.onclick=e=>{const a=e.target.dataset.a||(e.target===m?'stay':null);if(!a)return;m.remove();if(a==='next')go(cur+1);if(a==='home')location.hash='#/'};document.body.appendChild(m)};
+function confetti(){const em=['⭐','🚂','🚗','🚌','🎉','🚲','✨','🚚'];for(let i=0;i<34;i++){const s=document.createElement('div');s.className='cf';s.textContent=em[i%em.length];
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+
+/* ----- simpan otomatis ----- */
+let saveT=null,isDirty=false;
+function dirty(){isDirty=true;clearTimeout(saveT);saveT=setTimeout(saveNow,900)}
+function saveNow(){clearTimeout(saveT);if(!isDirty||!cur)return;isDirty=false;const n=cur;
+  const empty=!ops.length||ops[ops.length-1].t==='clear';
+  if(empty){DB.del(n);return}
+  cv.toBlob(b=>{if(b)DB.put(n,b)},'image/png')}
+addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
+
+/* ================= STIKER (gunting & tempel digital) ================= */
+const tray=$('#tray'),stk=$('#stk');let placed={};
+function setupStickers(n){stk.innerHTML='';const list=STK[n];
+  $('#play').classList.toggle('has-tray',!!list);tray.classList.toggle('hidden',!list);
+  if(!list){fitStage();return}
+  placed=LS.get('kd_stk_'+n,{});
+  for(const [f,w,h] of list)if(placed[f])makeSticker(f,w,h,placed[f][0],placed[f][1]);
+  renderTray();fitStage()}
+function renderTray(){const list=STK[cur]||[];const left=list.filter(([f])=>!placed[f]);
+  tray.innerHTML=`<span class="lbl">✂️ Stiker<br>geser ke kotak 👉</span>`+(left.length?left.map(([f,w,h])=>`<img src="img/stiker/${f}" data-f="${f}" data-w="${w}" data-h="${h}" alt="stiker" draggable="false">`).join(''):'<span class="empty">Semua stiker sudah ditempel 👍<br><small>Seret stiker ke sini untuk melepas</small></span>');
+  tray.querySelectorAll('img').forEach(im=>im.addEventListener('pointerdown',e=>{e.preventDefault();const f=im.dataset.f,w=+im.dataset.w,h=+im.dataset.h;
+    const [x,y]=toPage(e);const el=makeSticker(f,w,h,x-w/2,y-h/2);placed[f]=[x-w/2,y-h/2];im.remove();startDrag(el,e)}))}
+function makeSticker(f,w,h,x,y){const el=new Image();el.src='img/stiker/'+f;el.className='sticker';el.draggable=false;el.width=w;el.height=h;el.dataset.f=f;el.style.left=x+'px';el.style.top=y+'px';
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();startDrag(el,e)});stk.appendChild(el);return el}
+function startDrag(el,e){el.classList.add('drag');stk.appendChild(el);try{el.setPointerCapture(e.pointerId)}catch(_){}
+  const [sx,sy]=toPage(e),ox=parseFloat(el.style.left),oy=parseFloat(el.style.top);
+  const mv=ev=>{if(ev.pointerId!==e.pointerId)return;const [x,y]=toPage(ev);el.style.left=(ox+x-sx)+'px';el.style.top=(oy+y-sy)+'px'};
+  const up=ev=>{if(ev.pointerId!==e.pointerId)return;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('drag');
+    const tr=tray.getBoundingClientRect(),f=el.dataset.f;
+    if(ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom){delete placed[f];el.remove();renderTray()}
+    else{placed[f]=[parseFloat(el.style.left),parseFloat(el.style.top)];if(!tray.querySelector('img'))renderTray()}
+    LS.set('kd_stk_'+cur,placed)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+
+/* ---------- mulai ---------- */
+route();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
