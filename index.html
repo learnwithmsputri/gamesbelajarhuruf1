@@ -209,8 +209,41 @@ let voiceID=null;
 function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voiceID=vs.find(v=>/^(id|in)[-_]/i.test(v.lang))||vs.find(v=>/indones/i.test(v.name))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){if(!soundOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';if(voiceID)u.voice=voiceID;u.rate=.92;u.pitch=1.1;speechSynthesis.speak(u)}
-let actx=null;
-function ding(){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+
+/* ---------- efek suara (disintesis, tanpa file audio) ---------- */
+const SFX={ctx:null,noise:null,sc:null,
+  init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx}
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;this.ctx=new C();
+    const n=this.ctx.sampleRate*2,b=this.ctx.createBuffer(1,n,this.ctx.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.noise=b;return this.ctx},
+  ok(){return soundOn&&this.init()},
+  tone(t,type,f0,f1,dur,vol){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.03)},
+  burst(t,type,f0,f1,q,dur,vol){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;f.type=type;f.Q.value=q;
+    f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)},
+  /* gesekan pensil / krayon / penghapus: bunyi mengikuti kecepatan jari */
+  startScratch(kind){if(!this.ok())return;this.stopScratch();const c=this.ctx;
+    const P={pen:['bandpass',3800,1.3,.32],marker:['bandpass',1400,.8,.42],eraser:['lowpass',800,.7,.5]}[kind];
+    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;s.loop=true;f.type=P[0];f.frequency.value=P[1];f.Q.value=P[2];g.gain.value=0;
+    s.connect(f).connect(g).connect(c.destination);s.start(c.currentTime,Math.random()*1.5);this.sc={s,f,g,max:P[3],base:P[1],idle:0};this.scratch(.5)},
+  scratch(speed){const s=this.sc;if(!s)return;const t=this.ctx.currentTime;
+    s.g.gain.setTargetAtTime(Math.min(1,.25+speed/1.4)*s.max,t,.02);
+    s.f.frequency.setTargetAtTime(s.base*(.85+Math.random()*.3+Math.min(speed,2)*.15),t,.03);
+    clearTimeout(s.idle);s.idle=setTimeout(()=>{if(this.sc===s)s.g.gain.setTargetAtTime(0,this.ctx.currentTime,.03)},80)},
+  stopScratch(){const s=this.sc;if(!s)return;this.sc=null;clearTimeout(s.idle);const t=this.ctx.currentTime;s.g.gain.setTargetAtTime(0,t,.03);s.s.stop(t+.25)},
+  /* tuang cat: cipratan + gelembung "blub-blub" */
+  pour(){if(!this.ok())return;const t=this.ctx.currentTime;
+    this.burst(t,'lowpass',350,2600,.9,.18,.32);this.burst(t+.12,'lowpass',2400,500,.9,.45,.22);
+    for(let i=0;i<4;i++)this.tone(t+.06+i*.085+Math.random()*.03,'sine',260+Math.random()*120,650+Math.random()*250,.09,.16)},
+  pick(){if(!this.ok())return;const t=this.ctx.currentTime;this.tone(t,'sine',380,950,.12,.22)},
+  stick(){if(!this.ok())return;const t=this.ctx.currentTime;this.tone(t,'sine',850,170,.15,.3);this.burst(t,'highpass',2500,2500,.7,.05,.18);this.tone(t+.09,'triangle',1250,1600,.08,.1)},
+  unstick(){if(!this.ok())return;const t=this.ctx.currentTime;this.tone(t,'triangle',700,240,.2,.2)},
+  click(){if(!this.ok())return;this.tone(this.ctx.currentTime,'sine',900,650,.06,.12)},
+  undo(){if(!this.ok())return;const t=this.ctx.currentTime;this.tone(t,'triangle',650,330,.14,.18)},
+  whoosh(){if(!this.ok())return;this.burst(this.ctx.currentTime,'bandpass',2200,300,1.2,.45,.4)}
+};
+function ding(){if(!soundOn)return;try{const actx=SFX.init();if(!actx)return;const t=actx.currentTime;
   [523,659,784,1047].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.1);g.gain.linearRampToValueAtTime(.18,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.35);o.connect(g).connect(actx.destination);o.start(t+i*.1);o.stop(t+i*.1+.4)})}catch(e){}}
 function updSoundBtn(){$('#bSound').textContent=soundOn?'🔊 Suara':'🔇 Senyap'}
 $('#bSound').onclick=()=>{soundOn=!soundOn;LS.set('kd_sound',soundOn);updSoundBtn();if(soundOn)say('Suara nyala')};
@@ -253,9 +286,9 @@ let color=COLORS[6][1],tool='pen',cur=0,ops=[],pageData=null,pageReady=false;
 const SIZES={pen:9,marker:26,eraser:38};
 
 $('#colors').innerHTML=COLORS.map(([nm,c],i)=>`<button class="sw${i===6?' on':''}" style="background:${c}" data-c="${c}" data-nm="${nm}" aria-label="Warna ${nm}"></button>`).join('');
-$$('.sw').forEach(b=>b.onclick=()=>{$$('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');color=b.dataset.c;say(b.dataset.nm);if(tool==='eraser')setTool('pen')});
+$$('.sw').forEach(b=>b.onclick=()=>{$$('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');color=b.dataset.c;SFX.click();say(b.dataset.nm);if(tool==='eraser')setTool('pen')});
 function setTool(t){tool=t;$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t))}
-$$('[data-tool]').forEach(b=>b.onclick=()=>{setTool(b.dataset.tool);if(b.dataset.tool==='fill')toast('🪣 Sentuh bagian gambar untuk mengecat')});
+$$('[data-tool]').forEach(b=>b.onclick=()=>{setTool(b.dataset.tool);SFX.click();if(b.dataset.tool==='fill')toast('🪣 Sentuh bagian gambar untuk mengecat')});
 
 /* ----- buka aktivitas ----- */
 async function openAct(n){
@@ -294,7 +327,7 @@ view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingCli
   S=Math.min(FIT*6,Math.max(FIT,S*Math.exp(-e.deltaY*.0015)));TX=cx-px*S;TY=cy-py*S;clampT();applyT()},{passive:false});
 
 /* ----- menggambar ----- */
-const ptrs=new Map();let stroke=null,pinch=null,hintShown=false;
+const ptrs=new Map();let lastMv=[0,0,0],stroke=null,pinch=null,hintShown=false;
 function drawStroke(c,o){c.save();c.globalCompositeOperation=o.er?'destination-out':'source-over';c.strokeStyle=o.c;c.fillStyle=o.c;c.lineWidth=o.w;c.lineCap='round';c.lineJoin='round';
   const p=o.p;if(p.length===2){c.beginPath();c.arc(p[0],p[1],o.w/2,0,7);c.fill()}else{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}c.restore()}
 function drawOp(c,o){if(o.t==='base')c.drawImage(o.img,0,0,PW,PH);else if(o.t==='s')drawStroke(c,o);else if(o.t==='f'){c.save();c.globalCompositeOperation='source-over';c.drawImage(o.cv,o.x,o.y);c.restore()}else if(o.t==='clear')c.clearRect(0,0,PW,PH)}
@@ -306,20 +339,21 @@ view.addEventListener('pointerdown',e=>{
   if(e.target.closest('#bFit')||e.target.closest('.sticker'))return;
   view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptrs.size===2){ // mulai cubit-zoom: batalkan coretan yang baru dimulai
-    if(stroke){ops.pop();redraw();stroke=null}
+    if(stroke){ops.pop();redraw();stroke=null;SFX.stopScratch()}
     const [a,b]=[...ptrs.values()];const r=view.getBoundingClientRect();
     const cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
     pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:S,px:(cx-TX)/S,py:(cy-TY)/S};return}
   if(ptrs.size>2)return;
   const [x,y]=toPage(e);
-  if(tool==='fill'){if(x>=0&&y>=0&&x<PW&&y<PH)doFill(Math.floor(x),Math.floor(y));return}
-  stroke={t:'s',c:color,w:SIZES[tool],er:tool==='eraser',p:[x,y]};ops.push(stroke);drawStroke(ctx,stroke);
+  if(tool==='fill'){if(x>=0&&y>=0&&x<PW&&y<PH){SFX.pour();doFill(Math.floor(x),Math.floor(y))}return}
+  stroke={t:'s',c:color,w:SIZES[tool],er:tool==='eraser',p:[x,y]};ops.push(stroke);drawStroke(ctx,stroke);SFX.startScratch(tool);lastMv=[e.clientX,e.clientY,e.timeStamp];
 });
 view.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const r=view.getBoundingClientRect();const cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
     S=Math.min(FIT*6,Math.max(FIT*.9,pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));TX=cx-pinch.px*S;TY=cy-pinch.py*S;applyT();return}
   if(!stroke)return;
+  {const dt=Math.max(8,e.timeStamp-lastMv[2]);SFX.scratch(Math.hypot(e.clientX-lastMv[0],e.clientY-lastMv[1])/dt);lastMv=[e.clientX,e.clientY,e.timeStamp]}
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of evs){const [x,y]=toPage(ev);const p=stroke.p,lx=p[p.length-2],ly=p[p.length-1];if(Math.abs(x-lx)+Math.abs(y-ly)<1.5)continue;
     ctx.save();ctx.globalCompositeOperation=stroke.er?'destination-out':'source-over';ctx.strokeStyle=stroke.c;ctx.lineWidth=stroke.w;ctx.lineCap='round';ctx.lineJoin='round';
@@ -327,7 +361,7 @@ view.addEventListener('pointermove',e=>{
 });
 function endPtr(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
   if(pinch){if(ptrs.size<2){pinch=null;if(S<FIT)fitStage();else{clampT();applyT()}}return}
-  if(stroke&&ptrs.size===0){compact();dirty();stroke=null;
+  if(stroke&&ptrs.size===0){SFX.stopScratch();compact();dirty();stroke=null;
     if(!hintShown&&S<=FIT*1.01&&innerWidth<700){hintShown=true;const h=$('#zoomHint');h.style.opacity=1;setTimeout(()=>h.style.opacity=0,2600)}}}
 view.addEventListener('pointerup',endPtr);view.addEventListener('pointercancel',endPtr);
 $('#zoomHint').style.opacity=0;
@@ -360,8 +394,8 @@ function doFill(sx,sy){
   fx.putImageData(img,0,0);const o={t:'f',cv:fc,x:x0,y:y0};drawOp(ctx,o);pushOp(o)}
 
 /* ----- tombol aksi ----- */
-$('#bUndo').onclick=()=>{if(!ops.length||(ops.length===1&&ops[0].t==='base'&&!ops[0].undoable)){toast('Belum ada coretan');return}ops.pop();redraw();dirty()};
-$('#bClear').onclick=()=>{if(!ops.length)return;pushOp({t:'clear'});redraw();toast('Bersih! Tekan ↩️ kalau mau kembali')};
+$('#bUndo').onclick=()=>{if(!ops.length||(ops.length===1&&ops[0].t==='base'&&!ops[0].undoable)){toast('Belum ada coretan');return}ops.pop();redraw();dirty();SFX.undo()};
+$('#bClear').onclick=()=>{if(!ops.length)return;pushOp({t:'clear'});redraw();SFX.whoosh();toast('Bersih! Tekan ↩️ kalau mau kembali')};
 $('#bSave').onclick=async()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.drawImage(pg,0,0,PW,PH);
   x.globalCompositeOperation='multiply';x.drawImage(cv,0,0);x.globalCompositeOperation='source-over';
   for(const el of $$('#stk .sticker'))x.drawImage(el,parseFloat(el.style.left),parseFloat(el.style.top),el.width,el.height);
@@ -398,13 +432,13 @@ function renderTray(){const list=STK[cur]||[];const left=list.filter(([f])=>!pla
     const [x,y]=toPage(e);const el=makeSticker(f,w,h,x-w/2,y-h/2);placed[f]=[x-w/2,y-h/2];im.remove();startDrag(el,e)}))}
 function makeSticker(f,w,h,x,y){const el=new Image();el.src='stiker/'+f;el.className='sticker';el.draggable=false;el.width=w;el.height=h;el.dataset.f=f;el.style.left=x+'px';el.style.top=y+'px';
   el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();startDrag(el,e)});stk.appendChild(el);return el}
-function startDrag(el,e){el.classList.add('drag');stk.appendChild(el);try{el.setPointerCapture(e.pointerId)}catch(_){}
+function startDrag(el,e){SFX.pick();el.classList.add('drag');stk.appendChild(el);try{el.setPointerCapture(e.pointerId)}catch(_){}
   const [sx,sy]=toPage(e),ox=parseFloat(el.style.left),oy=parseFloat(el.style.top);
   const mv=ev=>{if(ev.pointerId!==e.pointerId)return;const [x,y]=toPage(ev);el.style.left=(ox+x-sx)+'px';el.style.top=(oy+y-sy)+'px'};
   const up=ev=>{if(ev.pointerId!==e.pointerId)return;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('drag');
     const tr=tray.getBoundingClientRect(),f=el.dataset.f;
-    if(ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom){delete placed[f];el.remove();renderTray()}
-    else{placed[f]=[parseFloat(el.style.left),parseFloat(el.style.top)];if(!tray.querySelector('img'))renderTray()}
+    if(ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom){delete placed[f];el.remove();renderTray();SFX.unstick()}
+    else{SFX.stick();placed[f]=[parseFloat(el.style.left),parseFloat(el.style.top)];if(!tray.querySelector('img'))renderTray()}
     LS.set('kd_stk_'+cur,placed)};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 
