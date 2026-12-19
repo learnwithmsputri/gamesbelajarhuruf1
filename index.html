@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="img/ikon-192.png">
-<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -125,7 +125,7 @@ footer{padding:12px 18px 28px;font-size:13px;color:var(--muted);text-align:cente
 <div id="home" class="screen">
   <div class="toprow"><button class="pill" id="bSound" aria-label="Suara">🔊 Suara</button></div>
   <header class="hero">
-    <img class="cover" src="img/thumb/sampul.webp" alt="Sampul buku 100+ Aktivitas Seru">
+    <img class="cover" src="thumb1/sampul.webp" alt="Sampul buku 100+ Aktivitas Seru">
     <div>
       <h1>100+ Aktivitas Seru<small>Tema Kereta &amp; Kendaraan Darat</small></h1>
       <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0/110 ⭐</span></div>
@@ -230,7 +230,7 @@ function buildHome(){
   $$('.chip').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;buildHome()});
   $('#grid').innerHTML=A.map(([j],i)=>{const n=i+1,c=catOf(j);if(curCat!=='semua'&&c!==curCat)return'';
     return `<button class="card${done.has(n)?' done':''}" data-n="${n}" aria-label="Aktivitas ${n}, ${titleCase(j)}"><span class="n">${n}</span><span class="star">⭐</span>
-      <img loading="lazy" src="img/thumb/a${pad(n)}.webp" alt=""><span class="t">${titleCase(j)}</span></button>`}).join('');
+      <img loading="lazy" src="thumb${n>55?2:1}/a${pad(n)}.webp" alt=""><span class="t">${titleCase(j)}</span></button>`}).join('');
   $$('.card').forEach(b=>b.onclick=()=>go(+b.dataset.n));
   const k=done.size;$('#progTxt').textContent=`${k}/${A.length} ⭐`;$('#progBar').style.width=(k/A.length*100)+'%';
   $('#bGo').textContent=k? '▶ Lanjut Main!':'▶ Ayo Main!';
@@ -265,14 +265,14 @@ async function openAct(n){
   $('#pNum').textContent=`Aktivitas ${n}`+(done.has(n)?' ⭐':'');$('#pJudul').textContent=titleCase(j);
   $('#bPrev').disabled=n<=1;$('#bNext').disabled=n>=A.length;
   ops=[];pageData=null;pageReady=false;ctx.clearRect(0,0,PW,PH);
-  pg.src=`img/hal/a${pad(n)}.webp`;
+  pg.src=`hal${n>55?2:1}/a${pad(n)}.webp`;
   fitStage();
   const blob=await DB.get(n);
   if(blob&&cur===n){try{const bmp=await createImageBitmap(blob);if(cur===n){ops=[{t:'base',img:bmp}];redraw()}}catch(e){}}
   setupStickers(n);
   say(`Aktivitas ${n}. ${titleCase(j)}. ${p}`+(STK[n]?'. Geser stiker ke kotak yang kosong.':''));
   // preload halaman berikutnya
-  if(n<A.length){const im=new Image();im.src=`img/hal/a${pad(n+1)}.webp`}
+  if(n<A.length){const im=new Image();im.src=`hal${n+1>55?2:1}/a${pad(n+1)}.webp`}
 }
 pg.onload=()=>{pageReady=true};
 $('#bHome').onclick=()=>{location.hash='#/'};
@@ -393,10 +393,10 @@ function setupStickers(n){stk.innerHTML='';const list=STK[n];
   for(const [f,w,h] of list)if(placed[f])makeSticker(f,w,h,placed[f][0],placed[f][1]);
   renderTray();fitStage()}
 function renderTray(){const list=STK[cur]||[];const left=list.filter(([f])=>!placed[f]);
-  tray.innerHTML=`<span class="lbl">✂️ Stiker<br>geser ke kotak 👉</span>`+(left.length?left.map(([f,w,h])=>`<img src="img/stiker/${f}" data-f="${f}" data-w="${w}" data-h="${h}" alt="stiker" draggable="false">`).join(''):'<span class="empty">Semua stiker sudah ditempel 👍<br><small>Seret stiker ke sini untuk melepas</small></span>');
+  tray.innerHTML=`<span class="lbl">✂️ Stiker<br>geser ke kotak 👉</span>`+(left.length?left.map(([f,w,h])=>`<img src="stiker/${f}" data-f="${f}" data-w="${w}" data-h="${h}" alt="stiker" draggable="false">`).join(''):'<span class="empty">Semua stiker sudah ditempel 👍<br><small>Seret stiker ke sini untuk melepas</small></span>');
   tray.querySelectorAll('img').forEach(im=>im.addEventListener('pointerdown',e=>{e.preventDefault();const f=im.dataset.f,w=+im.dataset.w,h=+im.dataset.h;
     const [x,y]=toPage(e);const el=makeSticker(f,w,h,x-w/2,y-h/2);placed[f]=[x-w/2,y-h/2];im.remove();startDrag(el,e)}))}
-function makeSticker(f,w,h,x,y){const el=new Image();el.src='img/stiker/'+f;el.className='sticker';el.draggable=false;el.width=w;el.height=h;el.dataset.f=f;el.style.left=x+'px';el.style.top=y+'px';
+function makeSticker(f,w,h,x,y){const el=new Image();el.src='stiker/'+f;el.className='sticker';el.draggable=false;el.width=w;el.height=h;el.dataset.f=f;el.style.left=x+'px';el.style.top=y+'px';
   el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();startDrag(el,e)});stk.appendChild(el);return el}
 function startDrag(el,e){el.classList.add('drag');stk.appendChild(el);try{el.setPointerCapture(e.pointerId)}catch(_){}
   const [sx,sy]=toPage(e),ox=parseFloat(el.style.left),oy=parseFloat(el.style.top);
